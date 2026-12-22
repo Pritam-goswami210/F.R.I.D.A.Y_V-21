@@ -1,0 +1,229 @@
+{
+  "name": "torus",
+  "saved_at": "2026-10-17 23:27:23",
+  "format": "friday-workspace-1",
+  "state": {
+    "objects": [
+      {
+        "type": "parametric_surface",
+        "category": "mathematics",
+        "name": "Torus",
+        "kind": "torus",
+        "description": "The standard embedded torus: a circle of radius r swept around an axis at distance R.",
+        "parameters": [
+          {
+            "name": "R",
+            "label": "Major radius R",
+            "value": 2.7,
+            "min": 0.5,
+            "max": 8.0,
+            "step": 0.1,
+            "unit": ""
+          },
+          {
+            "name": "r",
+            "label": "Minor radius r",
+            "value": 2.3,
+            "min": 0.1,
+            "max": 3.0,
+            "step": 0.1,
+            "unit": ""
+          },
+          {
+            "name": "resolution",
+            "label": "Resolution",
+            "value": 16.0,
+            "min": 16,
+            "max": 300,
+            "step": 8,
+            "unit": ""
+          }
+        ],
+        "equations": [
+          "x(u,v) = (R + r·cos(v)) · cos(u)",
+          "y(u,v) = (R + r·cos(v)) · sin(u)",
+          "z(u,v) = r·sin(v)"
+        ],
+        "animation": {
+          "enabled": true,
+          "mode": "spin",
+          "speed": 0.15
+        },
+        "visualization": {
+          "surface": true,
+          "wireframe": true,
+          "normals": false,
+          "grid": true,
+          "axes": true,
+          "labels": true,
+          "vectors": false
+        },
+        "layers": [
+          "surface",
+          "wireframe",
+          "normals",
+          "grid",
+          "axes",
+          "labels"
+        ],
+        "object_id": "torus_001"
+      }
+    ],
+    "selected": "torus_001",
+    "layers": {
+      "grid": true,
+      "axes": true,
+      "labels": true,
+      "vectors": false,
+      "normals": false,
+      "trajectory": true,
+      "flow": true,
+      "particles": false,
+      "measurements": false
+    },
+    "camera": {
+      "view": "isometric",
+      "focus": null,
+      "zoom": 1.0
+    },
+    "time": {
+      "playing": true,
+      "speed": 1.0,
+      "elapsed": 0.0,
+      "reversed": false
+    },
+    "history": [
+      {
+        "t": "23:26:52",
+        "message": "Parameter resolution = 16 on torus_001"
+      },
+      {
+        "t": "23:26:52",
+        "message": "local: resolution set to 16."
+      },
+      {
+        "t": "23:26:53",
+        "message": "Selected torus_001"
+      },
+      {
+        "t": "23:26:53",
+        "message": "local: Torus selected."
+      },
+      {
+        "t": "23:26:55",
+        "message": "Parameter resolution = 296 on torus_001"
+      },
+      {
+        "t": "23:26:55",
+        "message": "local: resolution set to 296."
+      },
+      {
+        "t": "23:26:57",
+        "message": "Parameter resolution = 16 on torus_001"
+      },
+      {
+        "t": "23:26:57",
+        "message": "local: resolution set to 16."
+      },
+      {
+        "t": "23:27:01",
+        "message": "Restored version 06"
+      },
+      {
+        "t": "23:27:01",
+        "message": "local: Restored version 06."
+      },
+      {
+        "t": "23:27:02",
+        "message": "Restored version 07"
+      },
+      {
+        "t": "23:27:02",
+        "message": "local: Restored version 07."
+      },
+      {
+        "t": "23:27:02",
+        "message": "Restored version 08"
+      },
+      {
+        "t": "23:27:02",
+        "message": "local: Restored version 08."
+      },
+      {
+        "t": "23:27:03",
+        "message": "Restored version 08"
+      },
+      {
+        "t": "23:27:03",
+        "message": "local: Restored version 08."
+      },
+      {
+        "t": "23:27:03",
+        "message": "Restored version 09"
+      },
+      {
+        "t": "23:27:03",
+        "message": "local: Restored version 09."
+      },
+      {
+        "t": "23:27:11",
+        "message": "Selected torus_001"
+      },
+      {
+        "t": "23:27:11",
+        "message": "local: Torus selected."
+      }
+    ],
+    "versions": [
+      {
+        "index": 1,
+        "label": "Created Torus"
+      },
+      {
+        "index": 2,
+        "label": "Torus: R = 4.3"
+      },
+      {
+        "index": 3,
+        "label": "Torus: R = 5.9"
+      },
+      {
+        "index": 4,
+        "label": "Torus: R = 2.7"
+      },
+      {
+        "index": 5,
+        "label": "Torus: r = 2.3"
+      },
+      {
+        "index": 6,
+        "label": "Torus: resolution = 224"
+      },
+      {
+        "index": 7,
+        "label": "Torus: resolution = 16"
+      },
+      {
+        "index": 8,
+        "label": "Torus: resolution = 296"
+      },
+      {
+        "index": 9,
+        "label": "Torus: resolution = 16"
+      }
+    ],
+    "version_index": 8,
+    "mode": "standard",
+    "split_view": false,
+    "available_simulations": [
+      "gear_assembly",
+      "mobius",
+      "pendulum",
+      "projectile",
+      "saddle",
+      "torus",
+      "turbine",
+      "vector_field"
+    ]
+  }
+}

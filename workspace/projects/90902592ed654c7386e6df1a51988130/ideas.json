@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "ideas": [
+    {
+      "title": "Baseline approach",
+      "body": "The simplest direct design that meets the stated goal.",
+      "kind": "idea",
+      "advantages": "Simple, fast to test.",
+      "disadvantages": "May need refinement later.",
+      "status": "open",
+      "id": "6652d83d2e35",
+      "created_at": "2026-12-16 18:38:57",
+      "updated_at": "2026-12-16 18:38:57"
+    },
+    {
+      "title": "Alternative approach",
+      "body": "A more flexible design with room to extend.",
+      "kind": "idea",
+      "advantages": "Extensible.",
+      "disadvantages": "More work to build.",
+      "status": "open",
+      "id": "692368e152da",
+      "created_at": "2026-12-16 18:38:57",
+      "updated_at": "2026-12-16 18:38:57"
+    }
+  ]
+}

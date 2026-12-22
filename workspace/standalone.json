@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "format": "friday-project-workspace-1",
+  "saved_at": "2026-12-18 11:21:34",
+  "scene": {
+    "objects": [
+      {
+        "type": "parametric_surface",
+        "category": "mathematics",
+        "name": "Möbius Strip",
+        "kind": "mobius",
+        "description": "A non-orientable surface with a half twist: it has exactly one side and one boundary edge.",
+        "parameters": [
+          {
+            "name": "radius",
+            "label": "Radius R",
+            "value": 3.0,
+            "min": 0.5,
+            "max": 10.0,
+            "step": 0.1,
+            "unit": ""
+          },
+          {
+            "name": "width",
+            "label": "Width",
+            "value": 1.0,
+            "min": 0.1,
+            "max": 5.0,
+            "step": 0.1,
+            "unit": ""
+          },
+          {
+            "name": "twist",
+            "label": "Twist (turns)",
+            "value": 0.5,
+            "min": 0.0,
+            "max": 5.0,
+            "step": 0.05,
+            "unit": ""
+          },
+          {
+            "name": "resolution",
+            "label": "Resolution",
+            "value": 120,
+            "min": 16,
+            "max": 400,
+            "step": 8,
+            "unit": ""
+          }
+        ],
+        "equations": [
+          "x(u,v) = (R + v·cos(t·u)) · cos(u)",
+          "y(u,v) = (R + v·cos(t·u)) · sin(u)",
+          "z(u,v) = v·sin(t·u)",
+          "t = twist · π   (classic half twist: twist = 0.5)"
+        ],
+        "animation": {
+          "enabled": true,
+          "mode": "spin",
+          "speed": 0.2
+        },
+        "visualization": {
+          "surface": true,
+          "wireframe": true,
+          "normals": false,
+          "grid": true,
+          "axes": true,
+          "labels": true,
+          "vectors": false
+        },
+        "layers": [
+          "surface",
+          "wireframe",
+          "normals",
+          "grid",
+          "axes",
+          "labels"
+        ],
+        "object_id": "mobius_001"
+      }
+    ],
+    "selected": "mobius_001",
+    "layers": {
+      "grid": true,
+      "axes": true,
+      "labels": true,
+      "vectors": false,
+      "normals": false,
+      "trajectory": true,
+      "flow": true,
+      "particles": false,
+      "measurements": false,
+      "orbit": true
+    },
+    "camera": {
+      "view": "isometric",
+      "focus": null,
+      "zoom": 1.0
+    },
+    "time": {
+      "playing": true,
+      "speed": 1.0,
+      "elapsed": 0.0,
+      "reversed": false
+    },
+    "mode": "standard",
+    "split_view": false
+  }
+}

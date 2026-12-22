@@ -1,0 +1,31 @@
+{
+  "objects": [],
+  "selected": null,
+  "layers": {
+    "grid": true,
+    "axes": true,
+    "labels": true,
+    "vectors": false,
+    "normals": false,
+    "trajectory": true,
+    "flow": true,
+    "particles": false,
+    "measurements": false,
+    "orbit": true
+  },
+  "camera": {
+    "view": "isometric",
+    "focus": null,
+    "zoom": 1.0
+  },
+  "time": {
+    "playing": true,
+    "speed": 1.0,
+    "elapsed": 0.0,
+    "reversed": false
+  },
+  "mode": "standard",
+  "split_view": false,
+  "schema_version": 1,
+  "format": "friday-project-workspace-1"
+}

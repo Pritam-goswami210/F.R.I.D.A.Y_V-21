@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+    <title>F.R.I.D.A.Y. API Hub</title>
+    <link rel="stylesheet" href="/static/css/api_hub.css">
+    <script src="/static/js/api_hub.js" defer></script>
+</head>
+<body>
+    <main class="hub-shell">
+        <header class="hub-header">
+            <div>
+                <a class="back-link" href="/">← COMMAND CENTER</a>
+                <h1>API MANAGEMENT HUB</h1>
+                <p>Live configuration and safe health state. Credentials are never shown here.</p>
+            </div>
+            <button id="refresh-btn" class="hub-button">REFRESH STATUS</button>
+        </header>
+
+        <p id="hub-status" class="hub-status" aria-live="polite">LOADING REGISTRY…</p>
+
+        <section id="summary" class="summary-grid" aria-label="API hub summary"></section>
+
+        <section class="hub-section" aria-labelledby="notice-title">
+            <div class="section-heading"><h2 id="notice-title">ACTION NOTICES</h2><span>Repeated identical notices stay acknowledged until their state changes.</span></div>
+            <div id="notices" class="notices"><p class="empty">No API notices recorded.</p></div>
+        </section>
+
+        <section class="hub-section" aria-labelledby="providers-title">
+            <div class="section-heading"><h2 id="providers-title">PROVIDER CATALOG</h2><span>Cataloged entries are not necessarily configured, implemented, or verified.</span></div>
+            <div id="providers" class="providers"></div>
+        </section>
+    </main>
+</body>
+</html>

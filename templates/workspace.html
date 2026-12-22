@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src blob:; connect-src 'self' blob:; font-src 'self'; worker-src blob:; base-uri 'self'; form-action 'self'">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2300f0ff'/%3E%3C/svg%3E">
+    <title>F.R.I.D.A.Y. Workspace</title>
+    <script src="/static/vendor/three/three.min.js" defer></script>
+    <script src="/static/vendor/three/OrbitControls.js" defer></script>
+    <script src="/static/js/workspace/state-manager.js" defer></script>
+    <script src="/static/js/workspace/math-renderer.js" defer></script>
+    <script src="/static/js/workspace/simulation-registry.js" defer></script>
+    <script src="/static/js/workspace/cad-renderer.js" defer></script>
+    <script src="/static/js/workspace/renderer.js" defer></script>
+    <script src="/static/js/workspace/timeline.js" defer></script>
+    <script src="/static/js/workspace/plots.js" defer></script>
+    <script src="/static/js/workspace/command-handler.js" defer></script>
+    <script src="/static/js/workspace/inspector.js" defer></script>
+    <script src="/static/js/workspace/ui.js" defer></script>
+    <script src="/static/js/workspace/cad-ui.js" defer></script>
+    <script src="/static/js/workspace/project-panels.js" defer></script>
+    <script src="/static/js/workspace/workspace.js" defer></script>
+    <link rel="stylesheet" href="/static/css/workspace.css">
+</head>
+<body class="workspace-body">
+    <div id="ws-boot-overlay">
+        <div class="ws-boot-box">
+            <div class="ws-boot-rings">
+                <div class="ws-boot-ring r1"></div>
+                <div class="ws-boot-ring r2"></div>
+                <div class="ws-boot-ring r3"></div>
+                <div class="ws-boot-core"></div>
+            </div>
+            <div id="ws-boot-title">F.R.I.D.A.Y. WORKSPACE</div>
+            <div id="ws-boot-status">INITIALIZING LABORATORY</div>
+            <div class="ws-boot-bar"><div class="ws-boot-fill" id="ws-boot-fill"></div></div>
+        </div>
+    </div>
+
+    <div id="ws-grid-bg"></div>
+
+    <header id="ws-header">
+        <div class="ws-header-left">
+            <span class="ws-brand">F.R.I.D.A.Y.</span>
+            <span class="ws-section">WORKSPACE</span>
+        </div>
+        <div class="ws-header-center">
+            <span id="ws-project-breadcrumb">Projects / <span id="ws-project-name">Standalone Workspace</span></span>
+            <select id="ws-project-select" class="ws-project-select" aria-label="Switch project">
+                <option value="">— Standalone workspace —</option>
+            </select>
+            <button id="ws-btn-new-project" class="ws-hbtn" title="Create a new project">NEW PROJECT</button>
+            <button id="ws-btn-close-project" class="ws-hbtn warn hidden" title="Close the project and return to standalone mode">CLOSE PROJECT</button>
+        </div>
+        <div class="ws-header-right">
+            <div class="ws-nav-tabs">
+                <button class="ws-nav-tab active" data-tab="overview">Overview</button>
+                <button class="ws-nav-tab" data-tab="brief">Brief</button>
+                <button class="ws-nav-tab" data-tab="plan">Plan</button>
+                <button class="ws-nav-tab" data-tab="parts">Parts</button>
+                <button class="ws-nav-tab" data-tab="files">Files</button>
+                <button class="ws-nav-tab" data-tab="ideas">Ideas</button>
+                <button class="ws-nav-tab" data-tab="tasks">Tasks</button>
+            </div>
+            <button id="ws-exit" class="ws-hbtn" title="Exit workspace">EXIT</button>
+        </div>
+    </header>
+
+    <main id="ws-main">
+        <div id="ws-stage">
+            <canvas id="ws-canvas"></canvas>
+            <div id="ws-hud-readout" class="ws-readout">
+                <div class="ws-readout-title">VIEW</div>
+                <div id="ws-readout-lines">—</div>
+            </div>
+
+            <div id="ws-measure-hint" class="ws-hint hidden">MEASURE: click two points on the grid plane</div>
+            <div id="ws-empty-hint" class="ws-hint">
+                <div class="ws-hint-title">HOLOGRAPHIC LAB</div>
+                <div class="ws-hint-line">"Create a Möbius strip"</div>
+                <div class="ws-hint-line">"Create a double pendulum with gravity 9.81"</div>
+                <div class="ws-hint-line">"Create a vector field around it"</div>
+                <div class="ws-hint-line">"Set gravity to Mars gravity"</div>
+                <div class="ws-hint-line">"Design a mechanical gear with 24 teeth"</div>
+            </div>
+        </div>
+
+        <div id="ws-project-notice" class="ws-project-notice">Standalone workspace — no project open.</div>
+
+        <!-- Central holographic core -->
+        <div id="ws-holographic-core">
+            <div class="core-ring-set">
+                <div class="core-ring inner"></div>
+                <div class="core-ring middle"></div>
+                <div class="core-ring outer"></div>
+            </div>
+            <div class="core-particle-field"></div>
+            <div class="core-wireframe"></div>
+            <div class="core-scanning-line"></div>
+        </div>
+
+        <aside id="ws-right-panel">
+            <section class="ws-panel" id="ws-panel-cad">
+                <div class="ws-panel-head">3D MODEL STUDIO</div>
+                <div class="ws-panel-body">
+                    <div class="ws-cad-create">
+                        <input type="text" id="ws-cad-prompt" class="ws-cad-input" maxlength="2000"
+                               placeholder="Describe any 3D object or system..." autocomplete="off">
+                        <button id="ws-cad-generate" class="ws-cad-btn">GENERATE</button>
+                    </div>
+                    <div id="ws-cad-status" class="ws-cad-status" role="status"></div>
+                    <div id="ws-cad-detail"></div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-objects">
+                <div class="ws-panel-head">OBJECTS</div>
+                <div class="ws-panel-body" id="ws-objects-list"></div>
+            </section>
+            <section class="ws-panel" id="ws-panel-inspector">
+                <div class="ws-panel-head">PARAMETERS</div>
+                <div class="ws-panel-body">
+                    <div class="ws-math-empty" id="ws-inspector-empty">Select an object to edit its parameters.</div>
+                    <div id="ws-inspector"></div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-layers">
+                <div class="ws-panel-head">LAYERS</div>
+                <div class="ws-panel-body" id="ws-layers-list"></div>
+            </section>
+            <section class="ws-panel" id="ws-panel-math">
+                <div class="ws-panel-head">MATHEMATICS</div>
+                <div class="ws-panel-body" id="ws-math-body">
+                    <div class="ws-math-empty" id="ws-math-empty">No simulation active.</div>
+                    <div id="ws-equations"></div>
+                    <div id="ws-params-readout"></div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-plot">
+                <div class="ws-panel-head">DATA PLOT</div>
+                <div class="ws-panel-body" id="ws-plot-body">
+                    <canvas id="ws-plot-canvas" width="260" height="140"></canvas>
+                    <div class="ws-plot-caption" id="ws-plot-caption"></div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-analysis">
+                <div class="ws-panel-head">F.R.I.D.A.Y. ANALYSIS</div>
+                <div class="ws-panel-body" id="ws-analysis-body">
+                    <div class="ws-math-empty">Ask F.R.I.D.A.Y. to explain the current system.</div>
+                    <div id="ws-analysis-text"></div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-console">
+                <div class="ws-panel-head">CONSOLE</div>
+                <div class="ws-panel-body ws-console-body" id="ws-console"></div>
+            </section>
+        </aside>
+
+        <!-- Left side panels -->
+        <aside id="ws-left-panel">
+            <!-- Files panel (upper left) -->
+            <section class="ws-panel" id="ws-panel-files">
+                <div class="ws-panel-head">
+                    <span class="ws-panel-icon">📄</span>
+                    <span>Files</span>
+                    <div class="ws-panel-expand"></div>
+                </div>
+                <div class="ws-panel-body" id="ws-files-list">
+                    <div class="ws-proj-empty">No project open.</div>
+                </div>
+            </section>
+
+            <!-- Ideas panel (lower left) -->
+            <section class="ws-panel" id="ws-panel-ideas">
+                <div class="ws-panel-head">
+                    <span class="ws-panel-icon">💡</span>
+                    <span>Ideas</span>
+                    <div class="ws-panel-expand"></div>
+                </div>
+                <div class="ws-panel-body" id="ws-ideas-list">
+                    <div class="ws-proj-empty">No project open.</div>
+                </div>
+                <div class="ws-panel-footer">
+                    <button class="ws-idea-btn ws-idea-compare">Compare ideas</button>
+                    <button class="ws-idea-btn ws-idea-add">+ Add</button>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Right side panels -->
+        <aside id="ws-right-panel-expanded">
+            <section class="ws-panel" id="ws-panel-overview">
+                <div class="ws-panel-head"><span>Overview</span></div>
+                <div class="ws-panel-body" id="ws-overview-body">
+                    <div class="ws-proj-empty">No project open.</div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-brief">
+                <div class="ws-panel-head">
+                    <span class="ws-panel-icon">📋</span>
+                    <span>Project brief</span>
+                    <div class="ws-panel-expand"></div>
+                </div>
+                <div class="ws-panel-body" id="ws-brief-content">
+                    <div id="ws-brief-body" class="ws-proj-doc-wrap">
+                        <div class="ws-proj-empty">No project open.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Project plan (main right area) -->
+            <section class="ws-panel" id="ws-panel-plan">
+                <div class="ws-panel-head">
+                    <span class="ws-panel-icon">📋</span>
+                    <span>Project plan</span>
+                </div>
+                <div class="ws-panel-body" id="ws-plan-content">
+                    <div id="ws-plan-body" class="ws-proj-doc-wrap">
+                        <div class="ws-proj-empty">No project open.</div>
+                    </div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-parts">
+                <div class="ws-panel-head"><span>Parts</span></div>
+                <div class="ws-panel-body" id="ws-parts-body">
+                    <div class="ws-proj-empty">No project open.</div>
+                </div>
+            </section>
+            <section class="ws-panel" id="ws-panel-tasks">
+                <div class="ws-panel-head"><span>Tasks / Next Steps</span></div>
+                <div class="ws-panel-body" id="ws-tasks-body">
+                    <div class="ws-proj-empty">No project open.</div>
+                </div>
+            </section>
+        </aside>
+
+    </main>
+
+    <footer id="ws-footer">
+        <div id="ws-tabs">
+            <button class="ws-tab active" data-tab="simulation">SIMULATION</button>
+            <button class="ws-tab" data-tab="objects">OBJECTS</button>
+            <button class="ws-tab" data-tab="math">MATH</button>
+            <button class="ws-tab" data-tab="physics">PHYSICS</button>
+            <button class="ws-tab" data-tab="data">DATA</button>
+            <button class="ws-tab" data-tab="logs">LOGS</button>
+        </div>
+        <div id="ws-command-row">
+            <button id="ws-mic-btn" title="Speak a workspace command">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                    <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+            </button>
+            <span class="ws-input-symbol">&gt;</span>
+            <input type="text" id="ws-input" placeholder="Ask F.R.I.D.A.Y. to modify the simulation..." autocomplete="off">
+            <button id="ws-send-btn" title="Send command">SEND</button>
+        </div>
+        <div id="ws-timeline-row">
+            <button id="ws-tl-play" class="ws-tl-btn" title="Play / pause">⏸</button>
+            <button id="ws-tl-step" class="ws-tl-btn" title="Step +0.1 s">⏭</button>
+            <button id="ws-tl-reset" class="ws-tl-btn" title="Reset time">⏮</button>
+            <input type="range" id="ws-tl-slider" min="0" max="1000" value="0">
+            <input type="range" id="ws-speed-slider" min="5" max="300" value="100">
+            <span id="ws-tl-readout">0.00 s</span>
+            <span id="ws-speed-readout">1.0x</span>
+        </div>
+    </footer>
+
+    <div id="ws-bottom-contextual" class="ws-bottom-contextual">
+        <span id="ws-context-message">I'm here when you're ready to share your thoughts or any specific requirements for the components.</span>
+    </div>
+
+    <div id="ws-modal-backdrop" class="hidden">
+        <div id="ws-modal">
+            <div id="ws-modal-title">SAVE / LOAD WORKSPACE</div>
+            <input type="text" id="ws-modal-name" placeholder="workspace name" maxlength="60">
+            <div id="ws-modal-list"></div>
+            <div id="ws-modal-actions">
+                <button id="ws-modal-save" class="ws-hbtn">SAVE</button>
+                <button id="ws-modal-load" class="ws-hbtn">LOAD</button>
+                <button id="ws-modal-export" class="ws-hbtn">EXPORT JSON</button>
+                <button id="ws-modal-close" class="ws-hbtn deny">CLOSE</button>
+            </div>
+            <div id="ws-modal-message"></div>
+        </div>
+    </div>
+
+    <div id="ws-toast"></div>
+</body>
+</html>

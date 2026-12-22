@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "title": "Confirm project requirements",
+      "detail": "Review the provisional brief and confirm key constraints.",
+      "status": "todo",
+      "priority": "high",
+      "phase": "Planning",
+      "depends_on": [],
+      "id": "dd3bbd37d7d9",
+      "created_at": "2026-12-16 18:38:57",
+      "updated_at": "2026-12-16 18:38:57"
+    },
+    {
+      "title": "Sketch the initial design",
+      "detail": "Outline the first practical design direction.",
+      "status": "todo",
+      "priority": "medium",
+      "phase": "Design",
+      "depends_on": [],
+      "id": "56a393eef28c",
+      "created_at": "2026-12-16 18:38:57",
+      "updated_at": "2026-12-16 18:38:57"
+    },
+    {
+      "title": "Build a small prototype",
+      "detail": "Build the smallest useful version to test the main idea.",
+      "status": "todo",
+      "priority": "medium",
+      "phase": "Build",
+      "depends_on": [],
+      "id": "65af8925175b",
+      "created_at": "2026-12-16 18:38:57",
+      "updated_at": "2026-12-16 18:38:57"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; font-src 'self'; worker-src blob:; base-uri 'self'; form-action 'self'">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2300f0ff'/%3E%3C/svg%3E">
+    <title>F.R.I.D.A.Y. Office</title>
+    <link rel="stylesheet" href="/static/css/office.css">
+    <!-- Office modules: order matters (api -> scene -> ui -> controller) -->
+    <script src="/static/js/office/office-api.js" defer></script>
+    <script src="/static/js/office/office-scene.js" defer></script>
+    <script src="/static/js/office/office-ui.js" defer></script>
+    <script src="/static/js/office.js" defer></script>
+</head>
+<body>
+    <div id="office-shell">
+        <header id="office-header">
+            <button id="office-back-btn" title="Return to the F.R.I.D.A.Y. core HUD" onclick="window.location.href='/'">＜ CORE</button>
+            <div class="office-title">F.R.I.D.A.Y. OFFICE</div>
+            <div class="header-right">
+                <span id="office-connection" class="conn">CONNECTING…</span>
+                <span id="office-pool" class="hstat">POOL —</span>
+                <span id="office-agent-count" class="hstat">AGENTS —</span>
+                <span id="office-task-count" class="hstat">TASKS —</span>
+                <button id="office-refresh-btn" title="Refresh from the core">REFRESH</button>
+            </div>
+        </header>
+
+        <nav id="office-toolbar" aria-label="Office management">
+            <button data-tool="add-agent">＋ ADD AGENT</button>
+            <button data-tool="manage-agents">MANAGE AGENTS</button>
+            <button data-tool="customize">CUSTOMIZE CHARACTER</button>
+            <button data-tool="edit-office">EDIT OFFICE</button>
+            <button data-tool="workstations">MANAGE WORKSTATIONS</button>
+            <button data-tool="rooms">ROOMS</button>
+            <button data-tool="whiteboard">WHITEBOARD</button>
+            <button data-tool="activity">ACTIVITY</button>
+            <button data-tool="settings">OFFICE SETTINGS</button>
+        </nav>
+        <section id="office-roombar" aria-label="Room navigator">
+            <span class="roombar-label">ROOMS</span>
+            <div id="office-room-tabs"></div>
+            <span id="office-room-status">OPERATIONS · FOCUSED</span>
+        </section>
+
+        <main class="office-layout">
+            <section class="office-stage-panel" aria-label="Pixel-art office map">
+                <div id="office-viewport" aria-label="Office viewport">
+                    <canvas id="office-canvas" width="480" height="272" aria-label="F.R.I.D.A.Y. pixel office with animated agents">Your browser cannot render the office canvas.</canvas>
+                </div>
+                <div class="stage-hint">CLICK A CHARACTER FOR DETAILS</div>
+                <div class="stage-controls" aria-label="Office controls">
+                    <button id="office-zoom-out" title="Zoom out">−</button>
+                    <span id="office-zoom-label">100%</span>
+                    <button id="office-zoom-in" title="Zoom in">+</button>
+                    <button id="office-fit" title="Fit office to screen">FIT</button>
+                    <button id="office-light" title="Toggle local daylight presentation">DAYLIGHT</button>
+                </div>
+                <div id="office-board" class="office-board" aria-live="polite">
+                    <div class="board-title">CORE WHITEBOARD <span id="board-source">LIVE</span></div>
+                    <div class="board-grid">
+                        <div><b id="board-active">—</b><span>ACTIVE</span></div>
+                        <div><b id="board-done">—</b><span>DONE</span></div>
+                        <div><b id="board-failed">—</b><span>FAILED</span></div>
+                    </div>
+                    <div id="board-workload" class="board-workload">Waiting for core telemetry…</div>
+                </div>
+            </section>
+
+            <aside class="office-side">
+                <div id="office-tabs">
+                    <button data-panel="tasks" class="active">TASKS</button>
+                    <button data-panel="agents">AGENTS</button>
+                    <button data-panel="links">LINKS</button>
+                </div>
+
+                <div id="panel-tasks" class="side-panel">
+                    <form id="office-task-form">
+                        <textarea id="task-request" rows="3" maxlength="2000"
+                            placeholder="Task instructions (e.g. Research the latest trends and report)"></textarea>
+                        <div class="form-row">
+                            <select id="task-type" title="Task type">
+                                <option value="research">RESEARCH</option>
+                                <option value="analysis">ANALYSIS</option>
+                                <option value="documentation">DOCUMENTATION</option>
+                                <option value="review">REVIEW</option>
+                                <option value="custom" selected>CUSTOM</option>
+                            </select>
+                            <select id="task-priority" title="Priority">
+                                <option value="urgent">URGENT</option>
+                                <option value="high">HIGH</option>
+                                <option value="medium" selected>MEDIUM</option>
+                                <option value="low">LOW</option>
+                            </select>
+                        </div>
+                        <button id="task-submit" type="submit">DISPATCH TASK</button>
+                    </form>
+                    <div class="task-filters">
+                        <button data-filter="ACTIVE" class="active">ACTIVE</button>
+                        <button data-filter="RECENT">RECENT</button>
+                    </div>
+                    <ul id="task-list" class="list"></ul>
+                </div>
+
+                <div id="panel-agents" class="side-panel hidden">
+                    <input id="agent-filter" type="text" placeholder="Filter agents or roles…" autocomplete="off">
+                    <ul id="agent-roster" class="list"></ul>
+                </div>
+
+                <div id="panel-links" class="side-panel hidden">
+                    <div id="link-grid" class="link-grid"></div>
+                    <div class="add-row">
+                        <input type="text" id="link-name" placeholder="name (e.g. gmail)" maxlength="40">
+                        <input type="text" id="link-url" placeholder="https://mail.google.com">
+                        <button id="link-save-btn">SAVE</button>
+                    </div>
+                </div>
+
+                <div id="detail-drawer" class="hidden">
+                    <button id="detail-close">← BACK</button>
+                    <div id="detail-body"></div>
+                </div>
+            </aside>
+        </main>
+
+        <section id="office-event-log-wrap" aria-label="Live office activity">
+            <div class="log-title">LIVE CORE ACTIVITY</div>
+            <div id="office-event-log" class="event-log"></div>
+        </section>
+    </div>
+    <div id="office-toast"></div>
+    <div id="office-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="office-modal-title">
+        <div class="modal-card">
+            <div class="modal-head"><h2 id="office-modal-title">OFFICE</h2><button id="office-modal-close">×</button></div>
+            <div id="office-modal-body"></div>
+        </div>
+    </div>
+</body>
+</html>
